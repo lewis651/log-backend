@@ -23,7 +23,6 @@ Express.js + PostgreSQL backend API for the Logistiqo logistics platform.
    - `DATABASE_URL` = your Neon PostgreSQL connection string
    - `JWT_SECRET` = a long random string
    - `SEED_SECRET` = a secret for admin seeding
-   - `FRONTEND_ORIGIN` = your deployed website origin (for example, `https://www.logistiqo.site`)
    - `PORT` = 5000 (Render sets this automatically)
 
 ## API Endpoints

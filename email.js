@@ -55,24 +55,13 @@ export const sendTrackingEmail = async ({
     return { success: false, reason: 'Invalid or missing email' };
   }
 
-  const defaultFrontendUrl = 'https://www.logistiqo.site';
-  const configuredFrontendUrl = process.env.FRONTEND_ORIGIN || process.env.FRONTEND_URL;
-  let frontendUrl = defaultFrontendUrl;
+  const frontendUrl = (
+    process.env.FRONTEND_ORIGIN ||
+    process.env.FRONTEND_URL ||
+    'https://logistiqo.site'
+  ).replace(/\/+$/, '');
 
-  if (configuredFrontendUrl) {
-    const parsedFrontendUrl = new URL(configuredFrontendUrl);
-    const isLocalhost = ['localhost', '127.0.0.1', '::1'].includes(parsedFrontendUrl.hostname);
-
-    if (process.env.NODE_ENV === 'production' && isLocalhost) {
-      console.warn('Local frontend URL configured in production; using the public website for tracking emails.');
-    } else {
-      frontendUrl = parsedFrontendUrl.origin;
-    }
-  }
-
-  const trackingUrl = new URL('/tracking', `${frontendUrl}/`);
-  trackingUrl.searchParams.set('id', tracking_number);
-  const trackingLink = trackingUrl.toString();
+  const trackingLink = `${frontendUrl}/tracking?id=${encodeURIComponent(tracking_number)}`;
 
   const formattedDate = expected_delivery
     ? new Date(expected_delivery).toLocaleDateString('en-US', {
