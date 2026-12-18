@@ -48,7 +48,7 @@ const uploadToCloudinary = (buffer, mimetype) =>
 
 const { Pool } = pkg;
 const app = express();
-const port = process.env.PORT || 5000;
+const port = process.env.PORT || 3000;
 
 // ─── Environment Verification ────────────────────────────────────────────────
 if (!process.env.DATABASE_URL) {
